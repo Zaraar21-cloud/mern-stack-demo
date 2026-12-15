@@ -3,151 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>My Shop</title>
-
-    <style>
-        body {
-            margin: 0;
-            font-family: "Trebuchet MS", sans-serif;
-            color: #14213d;
-        }
-
-        header {
-            background: #1d3fbb;
-            color: white;
-            padding: 20px;
-            text-align: center;
-        }
-
-        h1 {
-            margin: 0;
-            font-size: 40px;
-        }
-
-        nav {
-            background: #14213d;
-            padding: 15px;
-            text-align: center;
-        }
-
-        nav a {
-            color: white;
-            margin: 0 15px;
-        }
-
-        nav a:hover {
-            color: #ffd23f;
-        }
-
-        form {
-            text-align: center;
-            margin: 30px 20px;
-        }
-
-        input {
-            padding: 10px;
-            font-size: 16px;
-            width: 180px;
-            border: 2px solid #14213d;
-        }
-
-        button {
-            padding: 12px 20px;
-            font-size: 16px;
-            font-weight: bold;
-            color: #14213d;
-            background: #ffd23f;
-            border: none;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #ffbf00;
-        }
-
-        main {
-            max-width: 800px;
-            margin: auto;
-            padding: 0 20px 40px;
-        }
-
-        .products {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .product {
-            flex: 1 1 250px;
-            padding: 30px;
-            text-align: center;
-        }
-
-        .shoes {
-            background: #cfe8ff;
-        }
-
-        .watch {
-            background: #ffd9e2;
-        }
-
-        .picture {
-            font-size: 100px;
-        }
-
-        h3 {
-            font-size: 24px;
-            margin: 10px 0;
-        }
-
-        footer {
-            background: #14213d;
-            color: white;
-            padding: 10px;
-            text-align: center;
-        }
-    </style>
+    <meta name="description" content="Parcel, a small demo shop for things to wear, use and plug in.">
+    <title>Parcel</title>
+    <link rel="icon" href="/images/logo.svg">
+    <script type="module" src="/src/main.js"></script>
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <header>
-        <h1>My Shop</h1>
-    </header>
+    <!-- JavaScript fills these in. Start reading at src/main.js -->
+    <header id="header"></header>
+    <main id="main" tabindex="-1"></main>
+    <footer id="footer"></footer>
 
-    <nav>
-        <a href="#">Home</a>
-        <a href="#products">Products</a>
-        <a href="#">Cart</a>
-    </nav>
+    <dialog id="cart" aria-label="Cart"></dialog>
 
-    <form>
-        <input type="text" placeholder="Search" aria-label="Search">
-        <button>Search</button>
-    </form>
-
-    <main id="products">
-        <h2>Products</h2>
-
-        <div class="products">
-            <div class="product shoes">
-                <div class="picture">👟</div>
-                <h3>Shoes</h3>
-                <p>$50</p>
-                <button>Add to Cart</button>
-            </div>
-
-            <div class="product watch">
-                <div class="picture">⌚</div>
-                <h3>Watch</h3>
-                <p>$30</p>
-                <button>Add to Cart</button>
-            </div>
-        </div>
-    </main>
-
-    <footer>
-        <p>My Shop 2026</p>
-    </footer>
-
+    <!-- Screen readers read out whatever we write here -->
+    <p id="announce" class="hidden-text" aria-live="polite"></p>
 </body>
 </html>

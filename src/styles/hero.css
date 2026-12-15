@@ -1,0 +1,140 @@
+/* The banner with the box. The box animation is in components/hero.js */
+.hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    height: 500px;
+    padding: 0 clamp(70px, 9vw, 160px);
+    overflow: hidden;
+    background: linear-gradient(#bcd8ef 55%, var(--grey));
+}
+
+.hero-text {
+    padding-top: 62px;
+}
+
+.hero-name {
+    max-width: 12em;
+    font-size: clamp(30px, 3.6vw, 50px);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+}
+
+.hero-about {
+    margin: 12px 0;
+    font-size: 18px;
+}
+
+.hero-price .price b {
+    font-size: 34px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.hero-box {
+    justify-self: center;
+    width: min(100%, 400px);
+    margin-top: 82px;
+}
+
+/* Previous and next */
+.hero-arrow {
+    position: absolute;
+    top: 0;
+    bottom: 90px;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    transition: background 0.2s;
+}
+
+.hero-arrow:last-child {
+    left: auto;
+    right: 0;
+}
+
+.hero-arrow:hover {
+    background: rgb(255 255 255 / 40%);
+}
+
+.hero-arrow .icon {
+    width: 32px;
+    height: 32px;
+    transition: transform 0.2s;
+}
+
+.hero-arrow:hover .icon {
+    transform: scale(1.25);
+}
+
+/* THE BOX: two drawings on top of each other, with the product in between */
+.box {
+    position: relative;
+    width: 100%;
+}
+
+.box svg {
+    width: 100%;
+    overflow: visible;
+}
+
+.box svg:last-child {
+    position: absolute;
+    inset: 0;
+}
+
+.box-inside {
+    position: absolute;
+    left: 15%;
+    bottom: 34%;
+    width: 70%;
+}
+
+.hero-lean {
+    transform-origin: bottom;
+}
+
+.hero-product {
+    width: 100%;
+    transform-origin: bottom;
+}
+
+.box-shadow {
+    fill: var(--navy);
+    opacity: 0.18;
+}
+
+.box-tape {
+    fill: var(--orange);
+    opacity: 0;
+}
+
+@media (max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr;
+        height: auto;
+        padding: 0 20px 100px;
+    }
+
+    .hero-text {
+        padding-top: 26px;
+    }
+
+    .hero-box {
+        width: min(74%, 340px);
+        margin-top: 60px;
+    }
+
+    .hero-arrow {
+        top: auto;
+        bottom: 110px;
+        width: 52px;
+        height: 120px;
+    }
+}

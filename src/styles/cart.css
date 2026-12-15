@@ -1,0 +1,140 @@
+/* The cart panel that slides in from the right */
+#cart {
+    width: min(430px, 100%);
+    height: 100dvh;
+    max-height: none;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: none;
+    color: var(--ink);
+    background: var(--white);
+}
+
+#cart[open] {
+    display: flex;
+    flex-direction: column;
+    animation: slide-in 0.28s ease-out;
+}
+
+#cart::backdrop {
+    background: rgb(20 36 59 / 60%);
+    animation: fade-in 0.28s;
+}
+
+@keyframes slide-in {
+    from {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+.cart-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+}
+
+.cart-lines {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 20px;
+}
+
+/* ONE LINE, also used in the checkout and in orders */
+.cart-line {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.cart-line a {
+    flex-shrink: 0;
+    padding: 8px;
+    border-radius: 6px;
+    background: var(--light);
+}
+
+.cart-line img {
+    width: 68px;
+    height: 68px;
+    transition: transform 0.2s;
+}
+
+.cart-line a:hover img {
+    transform: scale(1.12);
+}
+
+.cart-line h3 {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.cart-line p {
+    font-weight: 600;
+}
+
+.amount {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+/* TOTALS */
+.cart-bottom {
+    padding: 18px 20px 20px;
+    border-top: 1px solid var(--line);
+}
+
+.cart-bottom p,
+.summary-totals p {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.cart-bottom .cart-tip {
+    justify-content: start;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-weight: 600;
+    color: var(--green);
+}
+
+.cart-bottom .total,
+.summary-totals .total {
+    margin-bottom: 14px;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.cart-bottom .main-button,
+.summary .main-button {
+    width: 100%;
+}
+
+.cart-empty {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding-bottom: 80px;
+    font-size: 18px;
+}
+
+.cart-empty .box {
+    width: 200px;
+}

@@ -1,0 +1,263 @@
+#header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    color: var(--white);
+    background: var(--navy);
+}
+
+.header-top {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 10px var(--side);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+}
+
+.logo img {
+    transition: transform 0.35s;
+}
+
+.logo:hover img {
+    transform: translateY(-3px) rotate(-12deg);
+}
+
+/* SEARCH */
+.search {
+    position: relative;
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    border-radius: 8px;
+    color: var(--ink);
+    background: var(--white);
+    transition: box-shadow 0.2s;
+}
+
+.search:focus-within {
+    box-shadow: 0 0 0 3px var(--orange);
+}
+
+.search select {
+    max-width: 130px;
+    border: none;
+    border-right: 1px solid var(--line);
+    border-radius: 8px 0 0 8px;
+    font-size: 14px;
+    background: var(--grey);
+}
+
+.search input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 0 14px;
+    border: none;
+    outline: none;
+    background: none;
+}
+
+.search > button {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    border-radius: 0 8px 8px 0;
+    background: var(--orange);
+}
+
+.search > button .icon {
+    transition: transform 0.2s;
+}
+
+.search > button:hover .icon {
+    transform: scale(1.18) rotate(-10deg);
+}
+
+.suggestions {
+    position: absolute;
+    top: 50px;
+    left: 0;
+    right: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--white);
+    box-shadow: 0 10px 30px rgb(20 36 59 / 30%);
+    animation: drop-down 0.18s ease-out;
+}
+
+@keyframes drop-down {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+}
+
+.suggestions a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 16px;
+    text-decoration: none;
+}
+
+.suggestions a:hover,
+.suggestions a:focus {
+    outline: none;
+    background: var(--grey);
+}
+
+.suggestions img {
+    width: 44px;
+    height: 44px;
+    transition: transform 0.2s;
+}
+
+.suggestions a:hover img,
+.suggestions a:focus img {
+    transform: scale(1.2);
+}
+
+.suggestions span:last-child {
+    margin-left: auto;
+    font-weight: 600;
+}
+
+/* SAVED, ORDERS, CART */
+.header-buttons {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.header-buttons a,
+.cart-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    --icon-tint: transparent;
+}
+
+.header-buttons .icon {
+    transition: transform 0.2s;
+}
+
+.header-buttons a:hover .icon,
+.cart-button:hover .icon {
+    transform: translateY(-3px);
+    --icon-tint: var(--orange);
+}
+
+.cart-button .icon {
+    width: 34px;
+    height: 34px;
+}
+
+.cart-button b {
+    position: absolute;
+    left: 20px;
+    top: -7px;
+    display: grid;
+    place-items: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 5px;
+    border-radius: 11px;
+    font-size: 13px;
+    color: var(--ink);
+    background: var(--orange);
+}
+
+/* CATEGORY MENU */
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    padding: 0 var(--side);
+    font-size: 15px;
+    background: var(--navy-light);
+}
+
+.menu a {
+    padding: 8px 0;
+    text-decoration: none;
+    /* a line that grows from the left on hover */
+    background: linear-gradient(var(--orange), var(--orange)) left bottom / 0 3px no-repeat;
+    transition: background-size 0.25s;
+}
+
+.menu a:hover,
+.menu a[aria-current="page"] {
+    background-size: 100% 3px;
+}
+
+.menu p {
+    margin-left: auto;
+    color: #ffd989;
+}
+
+#header :focus-visible {
+    outline-color: var(--white);
+}
+
+#header .suggestions :focus-visible,
+#header input:focus-visible {
+    outline: none;
+}
+
+@media (max-width: 900px) {
+    .header-top {
+        flex-wrap: wrap;
+        gap: 10px 16px;
+    }
+
+    .header-buttons {
+        gap: 18px;
+        margin-left: auto;
+    }
+
+    .header-buttons span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .cart-button {
+        margin-right: 8px;
+    }
+
+    .search {
+        order: 1;
+        flex-basis: 100%;
+    }
+
+    .menu {
+        gap: 20px;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .menu p {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .search select {
+        display: none;
+    }
+}

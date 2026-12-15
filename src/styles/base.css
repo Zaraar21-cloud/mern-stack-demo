@@ -1,0 +1,239 @@
+/* Rules used on every page */
+:root {
+    --ink: #17212e;
+    --muted: #55606e;
+    --white: #ffffff;
+    --grey: #e9ecf0;
+    --light: #f5f6f8;
+    --line: #d5dae1;
+    --navy: #14243b;
+    --navy-light: #22385a;
+    --yellow: #ffc53d;
+    --orange: #ff9429;
+    --blue: #0f62a8;
+    --green: #0b7a3e;
+    --red: #c2261f;
+    --side: clamp(12px, 2vw, 32px); /* space on the left and right of the page */
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Noto Sans Variable", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--grey);
+}
+
+h1, h2, h3, p, ul, ol, fieldset {
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    font-size: 28px;
+    line-height: 1.25;
+}
+
+h2 {
+    font-size: 21px;
+    line-height: 1.3;
+}
+
+ul, ol {
+    list-style: none;
+}
+
+img, svg {
+    display: block;
+}
+
+a {
+    color: inherit;
+}
+
+button, input, select {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+select {
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--light);
+    cursor: pointer;
+}
+
+fieldset {
+    min-width: 0;
+    border: none;
+}
+
+small {
+    display: block;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+main {
+    min-height: 70vh;
+    padding-bottom: 32px;
+    outline: none;
+}
+
+:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.icon {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+}
+
+.link {
+    color: var(--blue);
+}
+
+/* BUTTONS */
+.main-button,
+.plain-button {
+    display: inline-block;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    background: var(--yellow);
+    transition: background 0.15s, transform 0.15s;
+}
+
+.main-button:hover {
+    background: #ffb30f;
+}
+
+.main-button:active,
+.plain-button:active {
+    transform: scale(0.96);
+}
+
+.plain-button {
+    border: 1px solid var(--ink);
+    background: none;
+}
+
+.plain-button:hover {
+    background: var(--white);
+}
+
+.round-button {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    transition: background 0.15s;
+}
+
+.round-button:hover {
+    background: var(--grey);
+}
+
+.round-button .icon {
+    width: 16px;
+    height: 16px;
+}
+
+/* PANEL: a white block on the grey page */
+.panel {
+    margin: 20px var(--side);
+    padding: 24px;
+    background: var(--white);
+}
+
+.panel > h2 {
+    margin-bottom: 18px;
+}
+
+.page-top {
+    padding: 28px var(--side) 4px;
+}
+
+/* MESSAGE: shown when there is nothing to list */
+.message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    margin: 20px var(--side);
+    padding: 70px 20px;
+    font-size: 18px;
+    text-align: center;
+    background: var(--white);
+}
+
+.message .box {
+    width: 220px;
+}
+
+/* HELPERS */
+.hidden-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.skip-link {
+    position: absolute;
+    left: 10px;
+    top: -100px;
+    z-index: 10;
+    padding: 12px 20px;
+    background: var(--white);
+}
+
+.skip-link:focus {
+    top: 10px;
+}
+
+/* MOVING FROM PAGE TO PAGE */
+#header {
+    view-transition-name: header; /* the header stays still */
+}
+
+::view-transition-group(*) {
+    animation-duration: 0.3s;
+}
+
+/* The product on its way to the cart */
+.flying {
+    position: fixed;
+    z-index: 20;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

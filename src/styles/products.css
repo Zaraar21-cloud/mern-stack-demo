@@ -1,0 +1,428 @@
+/* CATEGORY CARDS on the home page. They overlap the banner a little. */
+.cards {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin: -90px var(--side) 0;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+    text-decoration: none;
+    background: var(--white);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 28px rgb(20 36 59 / 18%);
+}
+
+.card:hover .link {
+    text-decoration: underline;
+}
+
+.card-pictures {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.card-pictures img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+/* With three pictures, the first one is wide */
+.card-pictures img:first-child:nth-last-child(3) {
+    grid-column: span 2;
+    aspect-ratio: 2.07;
+}
+
+.card-drawing {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    padding: 10px;
+    object-fit: contain;
+    transition: transform 0.4s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+.card:hover .card-drawing {
+    transform: translateY(-8px) scale(1.04);
+}
+
+.card .link {
+    margin-top: auto;
+}
+
+/* THE WALL: a grid of product cards */
+.wall {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 28px 20px;
+}
+
+.tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 4px;
+}
+
+.tile a {
+    width: 100%;
+    text-decoration: none;
+}
+
+.tile a:hover h3 {
+    color: var(--blue);
+}
+
+.tile-picture {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 1;
+    border-radius: 6px;
+    background: var(--light);
+}
+
+.tile-picture img {
+    width: 100%;
+    height: 100%;
+    padding: 15%;
+    object-fit: contain;
+    object-position: center;
+    transition: transform 0.35s, opacity 0.3s;
+}
+
+/* The coloured photo lies on top and appears on hover */
+.tile-picture .tile-photo {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.12);
+}
+
+.tile:hover .tile-photo,
+.tile a:focus-visible .tile-photo {
+    opacity: 1;
+    transform: none;
+}
+
+.tile h3 {
+    margin-top: 10px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.35;
+    transition: color 0.15s;
+}
+
+.tile-delivery {
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.tile .main-button {
+    width: 100%;
+    margin-top: auto;
+    padding: 8px;
+}
+
+/* STARS: five star shapes cut out of a two-colour bar */
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.stars {
+    width: 90px;
+    height: 18px;
+    background: linear-gradient(to right, #e87d00 calc(var(--rating) / 5 * 100%), #c9ced6 0);
+    mask: url("/images/star.svg") left / 18px repeat-x;
+}
+
+/* PRICE */
+.price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 8px;
+    font-size: 14px;
+}
+
+.price b {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.mrp {
+    color: var(--muted);
+}
+
+.discount {
+    font-weight: 600;
+    color: var(--red);
+}
+
+/* SAVE BUTTON: the heart fills up when the product is saved */
+.save-button {
+    --icon-tint: transparent;
+}
+
+.save-button .icon {
+    transition: transform 0.2s;
+}
+
+.save-button:hover .icon {
+    transform: scale(1.2);
+}
+
+.save-button[aria-pressed="true"] {
+    --icon-tint: var(--red);
+}
+
+.save-button[aria-pressed="true"] .icon {
+    animation: pop 0.4s;
+}
+
+@keyframes pop {
+    40% {
+        transform: scale(1.5);
+    }
+}
+
+.tile .save-button {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--white);
+}
+
+/* PRODUCT PAGE: picture, information, buy box */
+.path {
+    padding: 16px var(--side) 0;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.path a:hover {
+    color: var(--blue);
+}
+
+.product {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr 270px;
+    align-items: start;
+    gap: 40px;
+    margin-top: 12px;
+}
+
+.product-picture {
+    overflow: hidden;
+    border-radius: 6px;
+    background: var(--light);
+    cursor: zoom-in;
+}
+
+.product-picture img {
+    width: 100%;
+    height: auto;
+    padding: 10%;
+    transition: transform 0.25s;
+}
+
+.product-picture:hover img {
+    transform: scale(2);
+}
+
+.product-info h1 {
+    margin-bottom: 8px;
+}
+
+.product-info .price {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 16px;
+}
+
+.product-info .price b {
+    font-size: 32px;
+}
+
+.tax {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.product-info h2 {
+    margin: 22px 0 6px;
+    font-size: 18px;
+}
+
+.product-info ul {
+    margin-top: 8px;
+    padding-left: 20px;
+    list-style: disc;
+}
+
+.buy-box {
+    display: grid;
+    gap: 10px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.buy-price {
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.in-stock {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--green);
+}
+
+.buy-now {
+    background: var(--orange);
+}
+
+.buy-now:hover {
+    background: #fb8208;
+}
+
+.buy-box .save-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 6px;
+}
+
+/* SIZES: hidden radio buttons with a visible label */
+.sizes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.sizes legend {
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.sizes label {
+    position: relative;
+}
+
+.sizes input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.sizes span {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 44px;
+    border: 1px solid var(--muted);
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background 0.15s, transform 0.15s;
+}
+
+.sizes input:hover + span {
+    transform: translateY(-2px);
+    background: var(--light);
+}
+
+.sizes input:checked + span {
+    color: var(--white);
+    background: var(--navy);
+}
+
+.sizes input:focus-visible + span {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+}
+
+@media (max-width: 1150px) {
+    .cards {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .card-drawing {
+        max-height: 300px;
+    }
+
+    .product {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .buy-box {
+        grid-column: 2;
+    }
+}
+
+@media (max-width: 700px) {
+    .cards {
+        gap: 12px;
+    }
+
+    .card {
+        padding: 12px;
+    }
+
+    .card h2 {
+        font-size: 17px;
+    }
+
+    .card-pictures {
+        gap: 6px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .wall {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px 12px;
+    }
+
+    .product {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .buy-box {
+        grid-column: auto;
+    }
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 275">
+    <!-- One box, drawn once and reused in different colours -->
+    <defs>
+        <polygon id="box" points="50,0 100,25 100,75 50,100 0,75 0,25"/>
+        <g id="shade">
+            <polygon fill="#fff" fill-opacity=".3" points="50,0 100,25 50,50 0,25"/>
+            <polygon fill="#32102f" fill-opacity=".25" points="100,25 50,50 50,100 100,75"/>
+        </g>
+        <polygon id="tape" fill="#32102f" points="20,15 30,10 80,35 80,56 70,61 70,40"/>
+    </defs>
+    <g transform="translate(100 100)"><use href="#box" fill="#9cc9f0"/><use href="#shade"/></g>
+    <g transform="translate(100 50)"><use href="#box" fill="#c3b1f0"/><use href="#shade"/></g>
+    <g transform="translate(100 0)"><use href="#box" fill="#ff6a1a"/><use href="#shade"/><use href="#tape"/></g>
+    <g transform="translate(50 125)"><use href="#box" fill="#f5a9b8"/><use href="#shade"/></g>
+    <g transform="translate(50 75)"><use href="#box" fill="#ffc22e"/><use href="#shade"/></g>
+    <g transform="translate(150 125)"><use href="#box" fill="#c3d98b"/><use href="#shade"/></g>
+    <g transform="translate(150 75)"><use href="#box" fill="#ff6a1a"/><use href="#shade"/></g>
+    <g transform="translate(0 150)"><use href="#box" fill="#9cc9f0"/><use href="#shade"/><use href="#tape"/></g>
+    <g transform="translate(100 150)"><use href="#box" fill="#c3b1f0"/><use href="#shade"/><use href="#tape"/></g>
+    <g transform="translate(200 150)"><use href="#box" fill="#ffc22e"/><use href="#shade"/><use href="#tape"/></g>
+    <g transform="translate(50 175)"><use href="#box" fill="#ffc22e"/><use href="#shade"/></g>
+    <g transform="translate(150 175)"><use href="#box" fill="#f5a9b8"/><use href="#shade"/></g>
+</svg>
