@@ -4,21 +4,21 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: start;
-    height: 500px;
+    min-height: 492px;
     padding: 0 clamp(70px, 9vw, 160px);
     overflow: hidden;
-    background: linear-gradient(#bcd8ef 55%, var(--grey));
+    background: #ffe2b7;
 }
 
 .hero-text {
-    padding-top: 62px;
+    padding-top: 48px;
 }
 
 .hero-name {
     max-width: 12em;
-    font-size: clamp(30px, 3.6vw, 50px);
+    font-size: clamp(31px, 4.4vw, 64px);
     line-height: 1.12;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.055em;
 }
 
 .hero-about {
@@ -118,8 +118,8 @@
 @media (max-width: 900px) {
     .hero {
         grid-template-columns: 1fr;
-        height: auto;
-        padding: 0 20px 100px;
+        min-height: 0;
+        padding: 0 20px 26px;
     }
 
     .hero-text {
@@ -138,3 +138,31 @@
         height: 120px;
     }
 }
+
+.hero {color:#24192c; transition:background-color .4s; grid-template-rows:auto auto; align-content:center; row-gap:24px}
+.hero[data-selection=sneakers] { background:#e8edbb }
+.hero[data-selection=lamp] { background:#ffd5cb }
+.hero[data-selection=camera] { background:#c5defa }
+.hero[data-selection=kettle] { background:#c3e9df }
+.hero-box { grid-column:2; grid-row:1 / 3; align-self:center; margin-top:38px; width:min(87%,410px) }
+.hero-arrow { width:46px; height:46px; border-radius:50%; top:50%; left:14px; background:#fff8; transform:translateY(-50%) }
+.hero-arrow:last-child { right:14px }
+.hero .hero-buttons>* {font-weight:650;border-radius:12px;padding:13px 22px}
+.hero .main-button {background:#24192c;color:#fff}
+.hero .plain-button {background:transparent;border:1px solid #24192c;color:inherit}
+.pick-products { display:flex; gap:10px; align-items:center; padding:0 0 38px; flex-wrap:wrap }
+.pick-products button {border-radius:12px; padding:5px; border:2px solid transparent; background:#ffffff75}
+.pick-products img {width:47px;height:47px;object-fit:contain}
+.pick-products [aria-pressed=true] { background:white; border-color:currentColor }
+.pick-products button:hover {background:white}
+@media(max-width:900px) {
+    .hero {grid-template-columns:minmax(0,1fr);row-gap:14px}
+    .hero-text {padding:26px 0 0}
+    .hero-about {font-size:16px}
+    .hero-box {grid-column:1;grid-row:2;width:min(67%,270px);margin-top:48px}
+    .hero .hero-buttons>* {padding:11px 13px}
+    .hero .hero-arrow {top:auto;bottom:125px;width:37px;height:37px}
+    .pick-products {justify-content:center;gap:6px;padding:0}
+    .pick-products img {width:clamp(30px,9vw,44px);height:auto}
+}
+@media(prefers-reduced-motion:reduce) { .hero {transition:none} }

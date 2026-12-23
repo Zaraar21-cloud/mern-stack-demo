@@ -21,6 +21,9 @@ export function heroHTML() {
                 </div>
             </div>
 
+            <div class="pick-products" role="group" aria-label="Choose a featured product">
+                ${list.map((p, i) => `<button data-pick="${i}" aria-label="Show ${p.name}"><img alt="" src="${cutout(p)}"></button>`).join("")}
+            </div>
             <div class="hero-box">${boxHTML('<div class="hero-lean"><img class="hero-product" alt=""></div>')}</div>
 
             <button class="hero-arrow" data-step="-1" aria-label="Previous product">${icon("previous")}</button>
@@ -42,6 +45,11 @@ export function startHero(hero) {
         hero.querySelector(".hero-name").textContent = product.name;
         hero.querySelector(".hero-about").textContent = product.text;
         image.src = cutout(product);
+        image.alt = product.name;
+        hero.dataset.selection = product.id;
+        hero.querySelectorAll("[data-pick]").forEach((button, i) => {
+            button.setAttribute("aria-pressed", String(i === current));
+        });
         hero.querySelector(".hero-price").innerHTML = priceHTML(product);
         hero.querySelector(".hero-add").textContent = product.sizes ? "Choose size" : "Add to cart";
         hero.querySelector(".hero-link").href = `#/product/${product.id}`;
@@ -70,14 +78,15 @@ export function startHero(hero) {
 
     // Next and previous: one product goes in, another comes out
     hero.addEventListener("click", function (event) {
-        const button = event.target.closest("[data-step]");
+        const button = event.target.closest("[data-step], [data-pick]");
         if (!button) return;
 
         play(function (steps) {
             productIn(steps);
             steps.to(text, { opacity: 0, duration: 0.2 }, 0.35);
             steps.call(function () {
-                current = (current + Number(button.dataset.step) + list.length) % list.length;
+                current = button.hasAttribute("data-pick") ? Number(button.dataset.pick)
+                    : (current + Number(button.dataset.step) + list.length) % list.length;
                 fillIn();
                 announce(list[current].name);
             }, null, 0.6);

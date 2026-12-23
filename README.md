@@ -1,6 +1,16 @@
 # Parcel
 
-A small demo online shop for India, made with HTML5, CSS3 and JavaScript.
+A demo shop priced in rupees. Pick a product from the open box, compare it with the rest of the catalogue and follow a sample order from packing to delivery.
+
+![Parcel storefront showing the headphones, product picker and categories on desktop and mobile](docs/preview.webp)
+
+[Desktop](docs/desktop.webp) · [Mobile](docs/mobile.webp)
+
+## Try it
+
+Choose **All products**, filter for **4.7 stars and up** and sort by price. Open a product and go back. The address keeps your filters and sort order, so reloading or sharing that link brings up the same selection.
+
+Add a lamp to the cart, then add a second one to see the standard delivery fee drop to zero. You can check out with sample details. No payment goes through.
 
 ## Run it
 
@@ -11,7 +21,7 @@ npm install
 npm run dev
 ```
 
-The shop opens in your browser. `npm run build` makes the final version in the `dist` folder.
+The shop opens in your browser. `npm run build` makes the final version in the `dist` folder. Run `node --test store.test.js` to check cart recovery, checkout, delivery fees and blocked browser storage.
 
 ## What works
 
@@ -21,8 +31,7 @@ The shop opens in your browser. `npm run build` makes the final version in the `
 - Cart and saved products, kept after a refresh
 - Checkout, order history and tracking (demo orders move one step every minute)
 
-Payment is pretend. Products, prices and ratings are made up.
-Everything is stored in your own browser, there is no server or database yet.
+The catalogue, prices and ratings are fictional. The cart, saved items and order history stay in browser storage. If storage is blocked, they last only until you reload.
 
 ## Where things are
 

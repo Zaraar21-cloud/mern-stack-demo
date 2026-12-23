@@ -32,6 +32,7 @@ function orderRow(order) {
     const date = new Date(order.placedAt).toLocaleDateString("en-IN", { day: "numeric", month: "long" });
     const pictures = order.lines.slice(0, 4).map(function (line) {
         const product = findProduct(line.id);
+        if (!product) return "";
         return `<img src="${cutout(product)}" alt="${product.name}" width="96" height="96">`;
     });
 
@@ -67,7 +68,7 @@ export function orderPage(main, number, query) {
         </div>
 
         <div class="order-details">
-            <ul>${lines.map(line => cartLine(line, false)).join("")}</ul>
+            <ul>${lines.map(line => line.product ? cartLine(line, false) : "<li>Product no longer listed</li>").join("")}</ul>
             <div>
                 <h2>Delivery address</h2>
                 <p>${safe(order.name)}<br>${safe(order.street)}<br>${safe(order.city)}, ${safe(order.state)} ${safe(order.pin)}<br>Mobile ${safe(order.phone)}</p>

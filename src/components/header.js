@@ -54,7 +54,7 @@ function showCount() {
 
 function markCurrentLink() {
     for (const link of header.querySelectorAll(".menu a, .header-buttons a")) {
-        const isCurrent = link.getAttribute("href") === location.hash;
+        const isCurrent = link.getAttribute("href") === location.hash.split("?")[0];
         link.setAttribute("aria-current", isCurrent ? "page" : "false");
     }
 }
@@ -90,6 +90,7 @@ function startSearch() {
             </a>`).join("");
     }
 
+    select.addEventListener("change", showSuggestions);
     input.addEventListener("input", showSuggestions);
     input.addEventListener("focus", showSuggestions);
 
@@ -118,8 +119,13 @@ function startSearch() {
         if (!form.contains(event.relatedTarget)) suggestions.hidden = true;
     });
 
-    window.addEventListener("hashchange", function () {
+    function syncSearch() {
         suggestions.hidden = true;
-        if (!location.hash.includes("?search=")) input.value = "";
-    });
+        const [path, query] = location.hash.split("?");
+        const category = path.split("/")[2];
+        input.value = new URLSearchParams(query).get("search") || "";
+        select.value = path.startsWith("#/shop/") && categories.some(c => c.id === category) ? category : "";
+    }
+    syncSearch();
+    window.addEventListener("hashchange", syncSearch);
 }

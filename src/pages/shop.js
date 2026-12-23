@@ -1,4 +1,4 @@
-import { products, categories } from "../data.js";
+import { categories } from "../data.js";
 import { searchProducts } from "../components/header.js";
 import { tile } from "../components/tile.js";
 import { safe } from "../helpers.js";
@@ -41,6 +41,7 @@ export function shopPage(main, categoryId = "", query) {
                     <legend>Rating</legend>
                     <label><input type="checkbox" name="topRated"> 4.7 stars and up</label>
                 </fieldset>
+                <button type="button" class="plain-button reset-filters">Clear filters</button>
             </form>
 
             <div>
@@ -61,6 +62,12 @@ export function shopPage(main, categoryId = "", query) {
     const filters = main.querySelector(".filters");
     const sort = main.querySelector(".shop-top select");
 
+    // Restore the catalogue on reload and when returning from a product.
+    const price = query.get("price");
+    if (priceRanges.some((_,i) => String(i) === price)) filters.price.value = price;
+    filters.topRated.checked = query.get("rated") === "1";
+    if (Object.hasOwn(sorters, query.get("sort"))) sort.value = query.get("sort");
+
     function showResults() {
         const range = priceRanges[filters.price.value];
         const lowestRating = filters.topRated.checked ? 4.7 : 0;
@@ -70,7 +77,7 @@ export function shopPage(main, categoryId = "", query) {
             .filter(product => product.rating >= lowestRating)
             .sort(sorters[sort.value]);
 
-        main.querySelector(".result-count").textContent = `${results.length} of ${products.length} products`;
+        main.querySelector(".result-count").textContent = `${results.length} of ${list.length} products`;
         main.querySelector(".results").innerHTML = results.length > 0
             ? `<div class="wall">${results.map(tile).join("")}</div>`
             : `<div class="message">
@@ -79,8 +86,23 @@ export function shopPage(main, categoryId = "", query) {
                </div>`;
     }
 
-    filters.addEventListener("change", () => animateChange(showResults));
-    sort.addEventListener("change", () => animateChange(showResults));
+    function update() {
+        const params = new URLSearchParams();
+        if (search) params.set("search", search);
+        if (filters.price.value !== "0") params.set("price", filters.price.value);
+        if (filters.topRated.checked) params.set("rated", "1");
+        if (sort.value !== "popular") params.set("sort", sort.value);
+        const path = location.hash.split("?")[0];
+        history.replaceState(null, "", path + (params.size ? "?" + params : ""));
+        animateChange(showResults);
+    }
+    filters.addEventListener("change", update);
+    sort.addEventListener("change", update);
+    filters.querySelector(".reset-filters").addEventListener("click", () => {
+        filters.reset();
+        sort.value = "popular";
+        update();
+    });
     showResults();
 }
 

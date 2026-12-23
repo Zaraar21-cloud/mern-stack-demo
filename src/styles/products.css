@@ -4,7 +4,7 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 20px;
-    margin: -90px var(--side) 0;
+    margin: 24px var(--side) 0;
 }
 
 .card {
@@ -12,6 +12,7 @@
     flex-direction: column;
     gap: 14px;
     padding: 20px;
+    border-radius:18px;
     text-decoration: none;
     background: var(--white);
     transition: transform 0.25s, box-shadow 0.25s;
